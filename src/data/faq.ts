@@ -9,28 +9,32 @@ export interface FaqEntry {
 
 export const PRIMARY_CARE_FAQ: FaqEntry[] = [
   {
-    q: "What is primary healthcare and what does it cover?",
-    a: "Primary healthcare is the everyday, first-contact care most people need: screenings, common illness treatment, maternal & child health, chronic disease (NCD) follow-up, mental wellness check-ins, and referrals when specialist care is needed.",
+    q: "What does HealthDrive do?",
+    a: "HealthDrive gives primary care guidance on any basic phone. A person dials a short code, answers a few short menus and gets guidance. Community health workers follow up with patients who need a person.",
+  },
+  {
+    q: "What has HealthDrive achieved so far?",
+    a: "Our pilot enrolled 50 patients and 12 community health workers and recorded 1,247 sessions. After 90 days, 78% of patients were still using the service. The study was published in 2026, and the HealthDrive Family Planning Navigator won First Prize at the Africa Young Innovators for Health Award in December 2026.",
   },
   {
     q: "Do I need a smartphone or internet to use HealthDrive?",
-    a: "The planned USSD service is designed to work on any basic feature phone, with no data or app. It is not open to the public yet. A sandbox test build is running for development only, and no telecom operator agreement is in place.",
+    a: "No. HealthDrive is designed for any basic phone, with no mobile data and no app to download.",
   },
   {
-    q: "Which USSD code should I dial?",
-    a: "None yet. The four codes are the planned design and are not live: *911# (emergency triage), *123# (find a clinic), *456# (symptom guidance) and *789# (community health worker). No telecom operator agreement exists and the service is not open to the public.",
+    q: "Can I dial HealthDrive today?",
+    a: "Not yet. A working test build is running, and the short codes will open to the public when we connect the service to a mobile network, which we are preparing for 2027. In an emergency, call your local emergency number or go to the nearest health facility.",
   },
   {
     q: "How much does it cost?",
-    a: "Nothing is available to use yet. HealthDrive is pre-revenue and no service is open to the public.",
+    a: "The pilot was free for patients. We have not opened a public or paid service yet.",
   },
   {
-    q: "What happens if I need specialist or hospital care?",
-    a: "HealthDrive cannot help with this yet. Referral requests are not open and no mobile clinic or Health Hub is operating. Please use your existing local health services.",
+    q: "Where is HealthDrive based?",
+    a: "HealthDrive Technologies LTD is registered in Rwanda (Company Code / TIN 156795747, 10 August 2026) and based in Kigali. Our pilot ran in Bugesera and Kayonza districts, Rwanda. In the first half of 2027, we will pilot the Family Planning Navigator with at least 100 women in Nigeria.",
   },
   {
-    q: "Where do you operate?",
-    a: "No HealthDrive service is operating yet. HealthDrive Technologies LTD is registered in Rwanda (Company Code / TIN 156795747, registered 10 August 2026, Kigali), and Rwanda is our focus. The planned first deployment is Mahama Refugee Camp, Kirehe District, with no date set. Nigeria is a later expansion market. Our published research pilot ran in Bugesera and Kayonza districts, Rwanda (Aug 2024 – Mar 2026).",
+    q: "How can my organisation work with HealthDrive?",
+    a: "We welcome ministries of health, community health worker programmes, mobile networks, researchers and funders. Email healthdrive.ltd@gmail.com and tell us what you would like to do together.",
   },
 ];
 

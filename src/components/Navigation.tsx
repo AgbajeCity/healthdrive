@@ -3,17 +3,22 @@ import { Button } from "@/components/ui/button";
 import { Cross, Menu, X } from "lucide-react";
 import { useState } from "react";
 
+const LINKS = [
+  { to: "/services", label: "Services" },
+  { to: "/results", label: "Results" },
+  { to: "/about", label: "Company" },
+  { to: "/team", label: "Team" },
+  { to: "/contact", label: "Contact" },
+];
+
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const location = useLocation();
-
-  const isActive = (path: string) => location.pathname === path;
+  const { pathname } = useLocation();
 
   return (
     <nav className="fixed top-0 w-full z-50 bg-background/95 backdrop-blur-sm border-b border-border" aria-label="Main">
-      <div className="container mx-auto px-4 py-4">
+      <div className="container mx-auto px-4 max-w-6xl py-4">
         <div className="flex items-center justify-between">
-          {/* Logo */}
           <Link to="/" className="flex items-center space-x-2" aria-label="HealthDrive home">
             <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
               <Cross className="w-5 h-5 text-primary-foreground" aria-hidden="true" />
@@ -21,66 +26,23 @@ const Navigation = () => {
             <span className="text-xl font-bold text-foreground">HealthDrive</span>
           </Link>
 
-          {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            <Link 
-              to="/services" 
-              className={`text-sm font-medium transition-colors hover:text-primary ${
-                isActive('/services') ? 'text-primary' : 'text-muted-foreground'
-              }`}
-            >
-              Our Services
-            </Link>
-            <Link 
-              to="/ussd" 
-              className={`text-sm font-medium transition-colors hover:text-primary ${
-                isActive('/ussd') ? 'text-primary' : 'text-muted-foreground'
-              }`}
-            >
-              USSD Services
-            </Link>
-            <Link
-              to="/health-hubs"
-              className={`text-sm font-medium transition-colors hover:text-primary ${
-                isActive('/health-hubs') ? 'text-primary' : 'text-muted-foreground'
-              }`}
-            >
-              Health Hubs
-            </Link>
-            <Link
-              to="/schedule"
-              className={`text-sm font-medium transition-colors hover:text-primary ${
-                isActive('/schedule') ? 'text-primary' : 'text-muted-foreground'
-              }`}
-            >
-              Clinic Schedule
-            </Link>
-            <Link 
-              to="/team" 
-              className={`text-sm font-medium transition-colors hover:text-primary ${
-                isActive('/team') ? 'text-primary' : 'text-muted-foreground'
-              }`}
-            >
-              Our Team
-            </Link>
-            <Link 
-              to="/contact" 
-              className={`text-sm font-medium transition-colors hover:text-primary ${
-                isActive('/contact') ? 'text-primary' : 'text-muted-foreground'
-              }`}
-            >
-              Contact Us
-            </Link>
+            {LINKS.map((l) => (
+              <Link
+                key={l.to}
+                to={l.to}
+                aria-current={pathname === l.to ? "page" : undefined}
+                className={`text-sm font-medium transition-colors hover:text-primary ${pathname === l.to ? "text-primary" : "text-muted-foreground"}`}
+              >
+                {l.label}
+              </Link>
+            ))}
           </div>
 
-          {/* Desktop CTA */}
-          <div className="hidden md:flex items-center space-x-4">
-            <Button variant="outline" asChild>
-              <Link to="/login">Register/Log In</Link>
-            </Button>
+          <div className="hidden md:block">
+            <Button asChild><Link to="/contact">Partner with us</Link></Button>
           </div>
 
-          {/* Mobile Menu Button */}
           <Button
             variant="ghost"
             size="icon"
@@ -94,54 +56,14 @@ const Navigation = () => {
           </Button>
         </div>
 
-        {/* Mobile Menu */}
         {isMenuOpen && (
           <div id="mobile-menu" className="md:hidden mt-4 pb-4 space-y-4">
-            <Link 
-              to="/services" 
-              className="block text-sm font-medium text-muted-foreground hover:text-primary"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Our Services
-            </Link>
-            <Link 
-              to="/ussd" 
-              className="block text-sm font-medium text-muted-foreground hover:text-primary"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              USSD Services
-            </Link>
-            <Link
-              to="/health-hubs"
-              className="block text-sm font-medium text-muted-foreground hover:text-primary"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Health Hubs
-            </Link>
-            <Link
-              to="/schedule"
-              className="block text-sm font-medium text-muted-foreground hover:text-primary"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Clinic Schedule
-            </Link>
-            <Link 
-              to="/team" 
-              className="block text-sm font-medium text-muted-foreground hover:text-primary"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Our Team
-            </Link>
-            <Link 
-              to="/contact" 
-              className="block text-sm font-medium text-muted-foreground hover:text-primary"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Contact Us
-            </Link>
-            <Button variant="outline" asChild className="w-full">
-              <Link to="/login" onClick={() => setIsMenuOpen(false)}>Register/Log In</Link>
-            </Button>
+            {LINKS.map((l) => (
+              <Link key={l.to} to={l.to} className="block py-1 font-medium text-muted-foreground hover:text-primary" onClick={() => setIsMenuOpen(false)}>
+                {l.label}
+              </Link>
+            ))}
+            <Button asChild className="w-full"><Link to="/contact" onClick={() => setIsMenuOpen(false)}>Partner with us</Link></Button>
           </div>
         )}
       </div>

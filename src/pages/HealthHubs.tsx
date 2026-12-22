@@ -1,193 +1,42 @@
+import { MapPin } from "lucide-react";
 import Navigation from "@/components/Navigation";
+import Footer from "@/components/Footer";
 import Seo from "@/components/Seo";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { MapPin, Heart, ArrowRight, Search, Info } from "lucide-react";
-import { hubs, HUB_STATUS_LABEL } from "@/data/hubs";
-import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
-import heroHealthHub from "@/assets/hero-health-hub.jpg";
+import StatusLine from "@/components/StatusLine";
+import { Card, CardContent } from "@/components/ui/card";
+import { hubs, HUBS_NOTICE } from "@/data/hubs";
 
-const HealthHubs = () => {
-  const [query, setQuery] = useState("");
-  const [country, setCountry] = useState<string>("all");
-  const [type, setType] = useState<string>("all");
-  const [service, setService] = useState<string>("all");
-
-  const allServices = useMemo(
-    () => Array.from(new Set(hubs.flatMap((h) => h.services))).sort(),
-    []
-  );
-
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return hubs.filter((h) => {
-      if (country !== "all" && h.country !== country) return false;
-      if (type !== "all" && h.type !== type) return false;
-      if (service !== "all" && !h.services.includes(service)) return false;
-      if (q) {
-        const hay = `${h.name} ${h.district} ${h.services.join(" ")}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-  }, [query, country, type, service]);
-
-  const reset = () => {
-    setQuery("");
-    setCountry("all");
-    setType("all");
-    setService("all");
-  };
-
-  return (
-    <div className="min-h-screen bg-gradient-hero">
-      <Navigation />
-      <Seo title="Planned Health Hubs" description="Planned community Health Hub locations for HealthDrive in Rwanda and Nigeria. No Health Hub is operating yet." path="/health-hubs" />
-      <a id="main" tabIndex={-1} className="sr-only">Main content</a>
-      <div className="pt-24 pb-16">
+const HealthHubs = () => (
+  <div className="min-h-screen bg-background">
+    <Navigation />
+    <Seo title="Future Health Hubs" description="Where HealthDrive plans to open community Health Hubs in Rwanda and Nigeria. No Health Hub is open yet." path="/health-hubs" />
+    <main id="main" tabIndex={-1} className="outline-none">
+      <section className="bg-gradient-hero pt-28 pb-14 md:pt-32">
         <div className="container mx-auto px-4 max-w-6xl">
-          <div className="grid lg:grid-cols-2 gap-8 items-center mb-10">
-            <div>
-              <Heart className="w-10 h-10 text-primary mb-3" />
-              <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-3">Health Hubs</h1>
-              <p className="text-lg text-muted-foreground">
-                Planned community-based hubs, starting in Rwanda. No Health Hub is operating yet.
-              </p>
-            </div>
-            <img
-              src={heroHealthHub}
-              alt="Illustration of a planned community health hub"
-              loading="lazy"
-              decoding="async"
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              width={1600}
-              height={900}
-              className="rounded-2xl shadow-xl object-cover w-full aspect-[16/9]"
-            />
-          </div>
-
-          {/* Search & filters */}
-          <Card className="bg-card/90 backdrop-blur-sm border-border/50 mb-6">
-            <CardContent className="pt-6">
-              <div className="grid md:grid-cols-12 gap-3 items-end">
-                <div className="md:col-span-4">
-                  <label className="text-xs text-muted-foreground uppercase">Search</label>
-                  <div className="relative">
-                    <Search className="w-4 h-4 absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground" />
-                    <Input
-                      className="pl-8"
-                      placeholder="Hub, district, service…"
-                      value={query}
-                      onChange={(e) => setQuery(e.target.value)}
-                      maxLength={80}
-                    />
-                  </div>
-                </div>
-                <div className="md:col-span-2">
-                  <label className="text-xs text-muted-foreground uppercase">Country</label>
-                  <Select value={country} onValueChange={setCountry}>
-                    <SelectTrigger><SelectValue /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">All countries</SelectItem>
-                      <SelectItem value="Rwanda">Rwanda</SelectItem>
-                      <SelectItem value="Nigeria">Nigeria</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div className="md:col-span-3">
-                  <label className="text-xs text-muted-foreground uppercase">Hub type</label>
-                  <Select value={type} onValueChange={setType}>
-                    <SelectTrigger><SelectValue /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">All types</SelectItem>
-                      <SelectItem value="Refugee settlement">Refugee settlement</SelectItem>
-                      <SelectItem value="Rural community">Rural community</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div className="md:col-span-3">
-                  <label className="text-xs text-muted-foreground uppercase">Service</label>
-                  <Select value={service} onValueChange={setService}>
-                    <SelectTrigger><SelectValue /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">All services</SelectItem>
-                      {allServices.map((s) => (
-                        <SelectItem key={s} value={s}>{s}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-              </div>
-              <div className="flex items-center justify-between mt-4">
-                <p className="text-sm text-muted-foreground">
-                  Showing {filtered.length} of {hubs.length} planned hubs
-                </p>
-                <Button variant="ghost" size="sm" onClick={reset}>Reset filters</Button>
-              </div>
-            </CardContent>
-          </Card>
-
-          {filtered.length === 0 ? (
-            <Card className="bg-card/90 backdrop-blur-sm border-border/50 mb-16">
-              <CardContent className="py-12 text-center text-muted-foreground">
-                No hubs match your filters. Try clearing the search or selecting a different service.
-              </CardContent>
-            </Card>
-          ) : (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-              {filtered.map((hub) => (
-                <Card key={hub.slug} className="bg-card/90 backdrop-blur-sm border-border/50 shadow-card-healthcare flex flex-col">
-                  <CardHeader>
-                    <div className="flex items-start justify-between gap-2">
-                      <CardTitle className="text-lg">{hub.name}</CardTitle>
-                      <Badge variant={hub.type === "Refugee settlement" ? "destructive" : "secondary"} className="text-xs whitespace-nowrap">
-                        {hub.type}
-                      </Badge>
-                    </div>
-                    <CardDescription className="flex items-center gap-1 text-sm">
-                      <MapPin className="w-4 h-4" /> {hub.district}, {hub.country}
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent className="space-y-4 flex-1 flex flex-col">
-                    <Badge variant="outline" className="w-fit">{HUB_STATUS_LABEL}</Badge>
-                    <div>
-                      <h4 className="text-xs font-semibold text-muted-foreground mb-2 uppercase">Planned services</h4>
-                      <div className="flex flex-wrap gap-1">
-                        {hub.services.map((s, idx) => (
-                          <span key={idx} className="text-xs bg-muted px-2 py-1 rounded-full text-foreground">{s}</span>
-                        ))}
-                      </div>
-                    </div>
-                    <div className="mt-auto space-y-2 pt-2">
-                      <div className="flex gap-2">
-                        <Button asChild size="sm" variant="outline" className="flex-1">
-                          <Link to={`/health-hubs/${hub.slug}`}>
-                            Details <ArrowRight className="w-3 h-3 ml-1" />
-                          </Link>
-                        </Button>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          )}
-
-          {/* Referrals notice */}
-          <Card className="bg-card/90 backdrop-blur-sm border-border/50 shadow-card-healthcare max-w-3xl mx-auto">
-            <CardContent className="py-6 flex items-start gap-3">
-              <Info className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
-              <p className="text-foreground">Referral requests are not open yet.</p>
-            </CardContent>
-          </Card>
+          <h1 className="text-4xl md:text-5xl font-bold text-foreground">Our Health Hub plan</h1>
+          <p className="text-lg text-muted-foreground mt-5 max-w-2xl">Health Hubs will be local places where community health workers keep up with patients between visits.</p>
+          <div className="mt-8"><StatusLine text={HUBS_NOTICE} /></div>
         </div>
-      </div>
-    </div>
-  );
-};
+      </section>
+      <section className="py-16">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <h2 className="text-3xl font-bold text-foreground mb-8">Planned locations</h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {hubs.map((hub) => (
+              <Card key={hub.slug} className="bg-card/90 border-border/50">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-semibold text-foreground">{hub.name}</h3>
+                  <p className="flex items-center gap-1 text-sm text-muted-foreground mt-1"><MapPin className="w-4 h-4" aria-hidden="true" /> {hub.district}, {hub.country}</p>
+                  <p className="text-muted-foreground mt-4">Focus: {hub.services.join(", ").toLowerCase()}.</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
+    <Footer />
+  </div>
+);
 
 export default HealthHubs;

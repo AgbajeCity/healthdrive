@@ -1,84 +1,38 @@
+import { Link } from "react-router-dom";
 import Navigation from "@/components/Navigation";
+import Footer from "@/components/Footer";
 import Seo from "@/components/Seo";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Users } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { teamMembers } from "@/data/team";
 
-const Team = () => {
-  return (
-    <div className="min-h-screen bg-gradient-hero">
-      <Navigation />
-      <Seo title="Our Team" description="Meet the HealthDrive co-founders building a planned primary healthcare model for refugee and rural communities, starting in Rwanda." path="/team" />
-      <a id="main" tabIndex={-1} className="sr-only">Main content</a>
-      
-      <div className="pt-20">
-        {/* Header Section */}
-        <section className="py-12 text-center">
-          <div className="container mx-auto px-4">
-            <Users className="w-10 h-10 text-primary mx-auto mb-3" />
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-3">Meet the team</h1>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              The co-founders of HealthDrive Technologies LTD, Rwanda.
-            </p>
-          </div>
-        </section>
-
-        {/* Team Grid */}
-        <section className="py-16">
-          <div className="container mx-auto px-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {teamMembers.map((member) => (
-                <Card 
-                  key={member.slug}
-                  className="bg-primary/90 border-primary text-primary-foreground shadow-card-healthcare hover:shadow-healthcare transition-all duration-300 group overflow-hidden"
-                >
-                  <CardHeader className="text-center pb-4">
-                    {/* Profile Image */}
-                    <div className="w-24 h-24 rounded-full mx-auto mb-4 overflow-hidden border-4 border-primary-foreground/20">
-                      <img 
-                        src={member.image} 
-                        alt={member.name}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    
-                    <CardTitle className="text-xl font-bold text-primary-foreground mb-2">
-                      {member.name}
-                    </CardTitle>
-                    <CardDescription className="text-primary-foreground/80 text-lg">
-                      {member.role}
-                    </CardDescription>
-                  </CardHeader>
-                  
-                  <CardContent className="space-y-4">
-                    {/* Bio */}
-                    <p className="text-sm text-primary-foreground/90 leading-relaxed">
-                      {member.bio}
-                    </p>
-
-                    {/* Specialties */}
-                    <div>
-                      <h4 className="font-semibold text-primary-foreground/90 mb-2 text-sm">Specialties:</h4>
-                      <div className="flex flex-wrap gap-2">
-                        {member.specialties.map((specialty, idx) => (
-                          <span 
-                            key={idx}
-                            className="text-xs bg-primary-foreground/20 text-primary-foreground px-2 py-1 rounded-full"
-                          >
-                            {specialty}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
-      </div>
-    </div>
-  );
-};
+const Team = () => (
+  <div className="min-h-screen bg-background">
+    <Navigation />
+    <Seo title="Team" description="Meet the co-founders of HealthDrive, a primary care guidance service for basic phones." path="/team" />
+    <main id="main" tabIndex={-1} className="outline-none">
+      <section className="bg-gradient-hero pt-28 pb-14 md:pt-32">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <h1 className="text-4xl md:text-5xl font-bold text-foreground">Meet the team</h1>
+          <p className="text-lg text-muted-foreground mt-5 max-w-2xl">Three co-founders lead HealthDrive's business, technology and clinical work.</p>
+        </div>
+      </section>
+      <section className="py-16">
+        <div className="container mx-auto px-4 max-w-6xl grid md:grid-cols-3 gap-10">
+          {teamMembers.map((m) => (
+            <article key={m.slug}>
+              <img src={m.image} alt={m.name} width={600} height={600} className="rounded-2xl w-full aspect-square object-cover" />
+              <h2 className="text-2xl font-bold text-foreground mt-5">{m.name}</h2>
+              <p className="text-primary font-medium mt-1">{m.role}</p>
+              <p className="text-muted-foreground mt-4 leading-relaxed">{m.bio}</p>
+              <p className="text-sm text-foreground mt-4">{m.specialties.join(", ")}</p>
+            </article>
+          ))}
+        </div>
+        <div className="container mx-auto px-4 max-w-6xl mt-14"><Button asChild><Link to="/contact">Contact the team</Link></Button></div>
+      </section>
+    </main>
+    <Footer />
+  </div>
+);
 
 export default Team;

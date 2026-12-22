@@ -10,8 +10,8 @@ const PrimaryCareFAQ = () => {
           <div className="inline-flex w-12 h-12 bg-primary/10 rounded-full items-center justify-center mb-3">
             <HelpCircle className="w-6 h-6 text-primary" />
           </div>
-          <h2 id="faq-heading" className="text-3xl font-bold text-foreground">Primary care, answered.</h2>
-          <p className="text-muted-foreground mt-2">Access, status, and how the planned USSD service would work.</p>
+          <h2 id="faq-heading" className="text-3xl font-bold text-foreground">Questions, answered</h2>
+          <p className="text-muted-foreground mt-2">What we have done, how it works and how to work with us.</p>
         </div>
         <Accordion type="single" collapsible className="w-full">
           {PRIMARY_CARE_FAQ.map((f, i) => (

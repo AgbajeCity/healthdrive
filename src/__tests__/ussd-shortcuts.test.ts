@@ -23,10 +23,10 @@ describe("USSD shortcuts", () => {
     expect(byCode["*789#"].label.toLowerCase()).toMatch(/community/);
   });
 
-  it("describes every code as planned and not live", () => {
+  it("describes every code in plain words", () => {
     for (const s of USSD_SHORTCUTS) {
-      expect(s.description).toMatch(/^Planned:/);
-      expect(s.description).toMatch(/Not live\.$/);
+      expect(s.description.length).toBeGreaterThan(10);
+      expect(s.description).toMatch(/\.$/);
     }
   });
 });

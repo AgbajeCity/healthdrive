@@ -1,271 +1,157 @@
 import { Link } from "react-router-dom";
+import { ArrowRight, MessageSquare, Phone, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Truck, MapPin, Phone, Heart, MessageSquare, Users, ArrowRight, Sun, Activity, Info } from "lucide-react";
 import Navigation from "@/components/Navigation";
-import Seo from "@/components/Seo";
-import heroMobileClinic from "@/assets/hero-mobile-clinic.jpg";
-import heroUssdPhone from "@/assets/hero-ussd-phone.jpg";
-import heroHealthHub from "@/assets/hero-health-hub.jpg";
-import heroRouteMap from "@/assets/hero-route-map.jpg";
-import PrimaryCareFAQ from "@/components/PrimaryCareFAQ";
 import Footer from "@/components/Footer";
+import Seo from "@/components/Seo";
+import PilotResults from "@/components/PilotResults";
+import PhoneScreen from "@/components/PhoneScreen";
+import PrimaryCareFAQ from "@/components/PrimaryCareFAQ";
+import StatusLine from "@/components/StatusLine";
+import firstPrize from "@/assets/first-prize-conakry-2026.jpg";
+import prizePortrait from "@/assets/first-prize-portrait-2026.jpg";
+import researchAward from "@/assets/research-award-2026.jpg";
 import { buildFaqJsonLd } from "@/data/faq";
-import { PILOT_LABEL, PILOT_SOURCE, PLANNED_LABEL, SANDBOX_NOTICE, STATUS_NOTICE } from "@/data/pilot";
-import { Stethoscope, CalendarDays } from "lucide-react";
+import { AWARD_URL, COMPANY_FACTS, DEMO_URL, NEXT_STEPS, ORGANIZATION_JSON_LD } from "@/data/company";
 
-const Index = () => {
-  const codes = [
-    { code: "*911#", label: "Emergency", icon: Heart, color: "text-red-500" },
-    { code: "*123#", label: "Find Clinics", icon: MapPin, color: "text-blue-500" },
-    { code: "*456#", label: "Health Info", icon: MessageSquare, color: "text-green-500" },
-    { code: "*789#", label: "Community", icon: Users, color: "text-purple-500" },
-  ];
+const steps = [
+  { icon: Phone, title: "Dial a short code", text: "It is built for any basic phone, with no app and no internet." },
+  { icon: MessageSquare, title: "Get guidance", text: "Short menus cover symptoms, clinics and family planning." },
+  { icon: Users, title: "A health worker follows up", text: "Community health workers stay in touch with patients who need a person." },
+];
 
-  // Research pilot results only. National statistics must not be added here.
-  const stats = [
-    { stat: "1,247", label: "USSD sessions" },
-    { stat: "78%", label: "90-day retention" },
-    { stat: "89%", label: "Elderly retention" },
-  ];
-
-  const contextFigures = [
-    { stat: "97.8%", label: "Rwanda mobile SIM coverage (national figure)" },
-  ];
-
-  const pillars = [
-    { icon: Phone, title: "USSD telehealth", text: "Any feature phone." },
-    { icon: Truck, title: "Solar mobile clinics", text: "Care that travels." },
-    { icon: Users, title: "Community Hubs", text: "Care between visits." },
-    { icon: Activity, title: "AI triage", text: "Llama-3-8B fine-tuned." },
-  ];
-
-  return (
-    <div className="min-h-screen bg-gradient-hero">
-      <Navigation />
-      <Seo
-        title="HealthDrive — Planned primary healthcare for refugee & rural communities"
-        description="HealthDrive Technologies LTD (Rwanda) is developing a planned primary healthcare model for refugee and rural communities, starting in Rwanda. Pre-revenue; no service is open to the public yet."
-        path="/"
-        jsonLd={buildFaqJsonLd()}
-      />
-      <a id="main" tabIndex={-1} className="sr-only">Main content</a>
-
-      {/* HERO */}
-      <section className="pt-24 pb-12">
-        <div className="container mx-auto px-4">
-          <div
-            role="status"
-            className="mb-8 flex items-start gap-3 rounded-xl border border-primary/30 bg-card/90 p-4 text-sm text-foreground"
-          >
-            <Info className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
-            <p>{STATUS_NOTICE}</p>
-          </div>
-        </div>
-        <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-10 items-center">
+const Index = () => (
+  <div className="min-h-screen bg-background">
+    <Navigation />
+    <Seo
+      title="HealthDrive | Primary care guidance on any basic phone"
+      description="HealthDrive gives primary care guidance on any basic phone, with no internet. Published pilot with 78% retention at 90 days. First Prize, Africa Young Innovators for Health Award 2026."
+      path="/"
+      jsonLd={[buildFaqJsonLd(), ORGANIZATION_JSON_LD]}
+    />
+    <main id="main" tabIndex={-1} className="outline-none">
+      {/* Hero */}
+      <section className="bg-gradient-hero pt-28 pb-16 md:pt-32 md:pb-20">
+        <div className="container mx-auto px-4 max-w-6xl grid lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
             <h1 className="text-4xl md:text-6xl font-bold leading-tight text-foreground">
-              Primary healthcare, <span className="text-primary">planned to travel</span> to you.
+              Primary care guidance on <span className="text-primary">any basic phone</span>.
             </h1>
             <p className="text-lg text-muted-foreground max-w-xl">
-              A planned primary healthcare model for refugee & rural communities, starting in Rwanda — combining USSD on basic phones, solar mobile clinics and local health workers.
+              HealthDrive is a health technology company in Kigali, Rwanda. We help people in rural and refugee communities get health guidance by dialling a short code, with community health workers to follow up. In our published pilot, 78% of patients were still using it after 90 days.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Button size="lg" asChild>
-                <Link to="/schedule" aria-label="See the mobile clinic schedule">
-                  <CalendarDays className="w-4 h-4 mr-2" /> See the schedule
-                </Link>
-              </Button>
+              <Button size="lg" asChild><Link to="/results">See our results</Link></Button>
+              <Button size="lg" variant="outline" asChild><a href={DEMO_URL} target="_blank" rel="noopener noreferrer">Watch the demo</a></Button>
             </div>
           </div>
-          <div className="relative">
-            <img
-              src={heroMobileClinic}
-              alt="Illustration of a planned solar-powered mobile clinic"
-              width={1600}
-              height={900}
-              fetchPriority="high"
-              decoding="async"
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="rounded-2xl shadow-2xl object-cover w-full aspect-[16/9]"
-            />
-          </div>
+          <figure>
+            <img src={firstPrize} alt="Ayomide Agbaje, Chief Executive Officer of HealthDrive, holding the First Prize cheque and trophy on stage in Conakry, Guinea" width={1600} height={900} decoding="async" className="rounded-2xl shadow-2xl object-cover w-full aspect-[16/10]" />
+            <figcaption className="text-sm text-muted-foreground mt-3">
+              First Prize, Africa Young Innovators for Health Award. Conakry, Guinea, 3 December 2026.
+            </figcaption>
+          </figure>
         </div>
       </section>
 
-      {/* PLANNED USSD CODES */}
-      <section className="py-12 bg-muted/20">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-8">
-            <h2 className="text-3xl font-bold text-foreground">Planned USSD codes</h2>
-            <p className="text-muted-foreground">Not live yet. {SANDBOX_NOTICE}</p>
-          </div>
-          <ul className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-            {codes.map((c) => (
-              <li
-                key={c.code}
-                className="bg-card/90 backdrop-blur-sm border rounded-xl p-5 text-center"
-              >
-                <c.icon className={`w-8 h-8 mx-auto mb-2 ${c.color}`} aria-hidden="true" />
-                <div className="text-2xl font-mono font-bold text-foreground">{c.code}</div>
-                <div className="text-xs text-muted-foreground mt-1">{c.label}</div>
-                <Badge variant="outline" className="mt-2">{PLANNED_LABEL}</Badge>
-              </li>
-            ))}
-          </ul>
+      {/* Company facts */}
+      <section aria-label="Company facts" className="border-y border-border bg-card/40">
+        <dl className="container mx-auto px-4 max-w-6xl py-10 grid grid-cols-2 lg:grid-cols-4 gap-8">
+          {COMPANY_FACTS.map((f) => (
+            <div key={f.label} className="flex flex-col-reverse justify-end">
+              <dt className="text-sm text-muted-foreground mt-1">{f.label}</dt>
+              <dd className="text-2xl md:text-3xl font-bold text-foreground">{f.stat}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* Pilot */}
+      <section className="py-16 md:py-20">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <PilotResults />
+          <div className="mt-8"><StatusLine /></div>
         </div>
       </section>
 
-      {/* PRIMARY CARE CTA */}
-      <section className="py-14" aria-labelledby="primary-care-cta">
-        <div className="container mx-auto px-4">
-          <Card className="bg-gradient-to-br from-primary/15 via-primary/5 to-transparent border-primary/20 max-w-5xl mx-auto">
-            <CardContent className="p-8 md:p-10 grid md:grid-cols-[auto_1fr_auto] items-center gap-6">
-              <div className="w-16 h-16 rounded-2xl bg-primary/15 flex items-center justify-center mx-auto md:mx-0">
-                <Stethoscope className="w-8 h-8 text-primary" />
-              </div>
-              <div className="text-center md:text-left">
-                <h2 id="primary-care-cta" className="text-2xl md:text-3xl font-bold text-foreground">Primary care, on the road.</h2>
-                <p className="text-muted-foreground mt-2 max-w-2xl">
-                  Planned: screenings, treatment, maternal & child care, and chronic disease follow-up delivered by solar mobile clinics. No mobile clinic is operating yet.
-                </p>
-              </div>
-              <Button size="lg" asChild className="shrink-0">
-                <Link to="/schedule" aria-label="See the mobile clinic schedule">
-                  <CalendarDays className="w-4 h-4 mr-2" /> See the schedule
-                </Link>
-              </Button>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
-
-      {/* HOW IT WORKS - 4 PILLARS */}
-      <section className="py-14">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-4 gap-4 max-w-5xl mx-auto">
-            {pillars.map((p, i) => (
-              <Card key={i} className="bg-card/90 backdrop-blur-sm border-border/50 text-center">
-                <CardContent className="p-5">
-                  <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
-                    <p.icon className="w-6 h-6 text-primary" />
+      {/* How it works */}
+      <section className="py-16 md:py-20 bg-card/40 border-y border-border">
+        <div className="container mx-auto px-4 max-w-6xl grid lg:grid-cols-[1fr_auto] gap-12 items-center">
+          <div>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-8">How it works</h2>
+            <ol className="space-y-7">
+              {steps.map((s) => (
+                <li key={s.title} className="flex gap-4">
+                  <div className="w-12 h-12 shrink-0 bg-primary/10 rounded-full flex items-center justify-center"><s.icon className="w-6 h-6 text-primary" aria-hidden="true" /></div>
+                  <div>
+                    <h3 className="text-lg font-semibold text-foreground">{s.title}</h3>
+                    <p className="text-muted-foreground mt-1 max-w-lg">{s.text}</p>
                   </div>
-                  <div className="font-semibold text-foreground">{p.title}</div>
-                  <div className="text-xs text-muted-foreground mt-1">{p.text}</div>
-                  <Badge variant="outline" className="mt-2">{PLANNED_LABEL}</Badge>
-                </CardContent>
-              </Card>
+                </li>
+              ))}
+            </ol>
+            <Button asChild variant="outline" className="mt-9"><Link to="/services">Explore our services <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" /></Link></Button>
+          </div>
+          <div className="lg:w-[320px]"><PhoneScreen /></div>
+        </div>
+      </section>
+
+      {/* Recognition */}
+      <section className="py-16 md:py-20">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-8">Recognition</h2>
+          <div className="grid md:grid-cols-2 gap-6">
+            <Card className="bg-card/90 border-border/50 overflow-hidden">
+              <img src={prizePortrait} alt="Ayomide Agbaje with the First Prize cheque in Conakry" loading="lazy" decoding="async" className="w-full aspect-[16/9] object-cover" />
+              <CardContent className="p-6">
+                <h3 className="text-xl font-semibold text-foreground">First Prize, Africa Young Innovators for Health Award 2026</h3>
+                <p className="text-muted-foreground mt-3">The HealthDrive Family Planning Navigator won one of two first prizes, from 94 applications across 25 African countries. Speak Up Africa and the Ouagadougou Partnership presented the award.</p>
+                <a href={AWARD_URL} target="_blank" rel="noopener noreferrer" className="inline-block mt-4 text-primary underline underline-offset-4 hover:no-underline">Read the announcement</a>
+              </CardContent>
+            </Card>
+            <Card className="bg-card/90 border-border/50 overflow-hidden">
+              <img src={researchAward} alt="Most Entrepreneurial Research Award certificate presented to Ayomide Agbaje" loading="lazy" decoding="async" className="w-full aspect-[16/9] object-cover" />
+              <CardContent className="p-6">
+                <h3 className="text-xl font-semibold text-foreground">Most Entrepreneurial Research Award, March 2026</h3>
+                <p className="text-muted-foreground mt-3">Won at the 2nd Primary Health Care Congress for Africa, at Amref International University in Ruiru, Kenya, where we presented the pilot study.</p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Next */}
+      <section className="py-16 md:py-20 bg-card/40 border-y border-border">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-8">What comes next</h2>
+          <div className="grid md:grid-cols-3 gap-8">
+            {NEXT_STEPS.map((n) => (
+              <div key={n.title} className="border-t-2 border-primary pt-5">
+                <p className="text-sm text-primary font-medium">{n.date}</p>
+                <h3 className="text-lg font-semibold text-foreground mt-1">{n.title}</h3>
+                <p className="text-muted-foreground mt-2">{n.text}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* MOBILE CLINICS - VISUAL */}
-      <section className="py-14 bg-muted/20">
-        <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-10 items-center">
-          <img
-            src={heroRouteMap}
-            alt="Illustration of planned mobile clinic coverage"
-            loading="lazy"
-            decoding="async"
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            width={1600}
-            height={900}
-            className="rounded-2xl shadow-xl object-cover w-full aspect-[16/9]"
-          />
-          <div className="space-y-4">
-            <div className="flex items-center gap-3">
-              <Sun className="w-8 h-8 text-yellow-500" />
-              <Truck className="w-8 h-8 text-primary" />
-            </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground">Solar vans. Planned reach.</h2>
-            <p className="text-muted-foreground">
-              Planned: diagnostics, screenings and treatment delivered where clinics are scarce. No vehicle is in service yet.
-            </p>
-            <Button asChild><Link to="/schedule" aria-label="See the mobile clinic schedule"><CalendarDays className="w-4 h-4 mr-2" /> See the schedule</Link></Button>
-          </div>
-        </div>
-      </section>
-
-      {/* HEALTH HUBS - VISUAL */}
-      <section className="py-14">
-        <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-10 items-center">
-          <div className="space-y-4 order-2 lg:order-1">
-            <Users className="w-10 h-10 text-primary" />
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground">Care that stays.</h2>
-            <p className="text-muted-foreground">
-              Planned: community Health Hubs to keep follow-up going between clinic visits. No Health Hub is operating yet.
-            </p>
-            <Button asChild variant="outline"><Link to="/health-hubs">View planned hubs <ArrowRight className="w-4 h-4 ml-1" /></Link></Button>
-          </div>
-          <img
-            src={heroHealthHub}
-            alt="Illustration of planned community health follow-up"
-            loading="lazy"
-            decoding="async"
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            width={1600}
-            height={900}
-            className="rounded-2xl shadow-xl object-cover w-full aspect-[16/9] order-1 lg:order-2"
-          />
-        </div>
-      </section>
-
-      {/* RESEARCH PILOT STATS */}
-      <section className="py-14 bg-muted/20">
-        <div className="container mx-auto px-4 max-w-5xl">
-          <h2 className="text-3xl font-bold text-center text-foreground mb-8">{PILOT_LABEL}</h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            {stats.map((item, i) => (
-              <Card key={i} className="bg-card/90 backdrop-blur-sm border-border/50 text-center">
-                <CardContent className="p-6">
-                  <div className="text-4xl font-bold text-primary mb-1">{item.stat}</div>
-                  <div className="text-xs text-muted-foreground">{item.label}</div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-          <p className="text-xs text-center text-muted-foreground mt-6">{PILOT_SOURCE}</p>
-
-          <div className="grid grid-cols-1 gap-4 max-w-xs mx-auto mt-8" aria-label="Context figure, not a pilot result">
-            {contextFigures.map((item, i) => (
-              <Card key={i} className="bg-card/90 backdrop-blur-sm border-border/50 text-center">
-                <CardContent className="p-6">
-                  <div className="text-4xl font-bold text-primary mb-1">{item.stat}</div>
-                  <div className="text-xs text-muted-foreground">{item.label}</div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* PRIMARY CARE FAQ */}
       <PrimaryCareFAQ />
 
-      {/* USSD HERO IMAGE BAND */}
-      <section className="relative h-72 md:h-96 overflow-hidden">
-        <img
-          src={heroUssdPhone}
-          alt="Illustration of a person using a basic feature phone"
-          loading="lazy"
-          decoding="async"
-          sizes="100vw"
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/60 to-transparent" />
-        <div className="relative container mx-auto px-4 h-full flex items-center">
-          <div className="max-w-md space-y-4">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground">Where you live shouldn't decide if you live.</h2>
-            <Button asChild size="lg"><Link to="/services">Learn more</Link></Button>
+      {/* Contact */}
+      <section className="py-16 bg-gradient-hero border-t border-border">
+        <div className="container mx-auto px-4 max-w-6xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <h2 className="text-3xl font-bold text-foreground">Work with HealthDrive</h2>
+            <p className="text-muted-foreground mt-2 max-w-xl">We welcome ministries of health, community health worker programmes, mobile networks, researchers and funders.</p>
           </div>
+          <Button size="lg" asChild className="self-start md:self-auto"><Link to="/contact">Contact us</Link></Button>
         </div>
       </section>
-
-      <Footer />
-    </div>
-  );
-};
+    </main>
+    <Footer />
+  </div>
+);
 
 export default Index;

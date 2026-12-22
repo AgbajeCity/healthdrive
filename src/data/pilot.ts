@@ -1,20 +1,26 @@
-// Research pilot figures shown on the public site.
-// These are author-reported results from a published research pilot and must
-// always be shown with PILOT_LABEL and PILOT_SOURCE.
+// Pilot figures shown on the public site. Author-reported results from the
+// published study. Always show them with PILOT_LABEL and PILOT_SOURCE.
 
-export const PILOT_LABEL = "Research pilot results (author-reported, published in IJISRT)";
+export const PILOT_LABEL = "Pilot results, published in 2026";
+
+export const STUDY_DOI = "10.38124/ijisrt/26apr2523";
+export const STUDY_URL = `https://doi.org/${STUDY_DOI}`;
 
 export const PILOT_SOURCE =
-  "Bugesera and Kayonza districts, Rwanda, Aug 2024 – Mar 2026. 50 participants enrolled from 71 approached; 12 community health workers. IJISRT Vol. 11(4), DOI 10.38124/ijisrt/26apr2523.";
+  "Author-reported results. Bugesera and Kayonza districts, Rwanda, August 2024 to March 2026. 50 patients enrolled from 71 approached, with 12 community health workers. Published in the International Journal of Innovative Science and Research Technology (IJISRT), Vol. 11(4).";
 
-export const PILOT_COST = {
-  stat: "$2,580",
-  label: "Research pilot cost: $2,580 over 19 months ($51.60 per enrolled user)",
-};
+export const PILOT_RESULTS = [
+  { stat: "78%", label: "of patients still using it after 90 days" },
+  { stat: "1,247", label: "sessions recorded" },
+  { stat: "89%", label: "retention among patients aged 55 and over" },
+  { stat: "92%", label: "of community health workers used it (11 of 12)" },
+  { stat: "511", label: "sessions on the AI-assisted symptom check, the most used feature" },
+  { stat: "US$2,580", label: "cash cost of the whole 19-month pilot" },
+];
 
-export const PLANNED_LABEL = "Planned";
+export const PILOT_COMPARISON =
+  "The study compares its 78% retention with 45% to 65% for similar programmes in Sub-Saharan Africa. The pilot was free for patients.";
 
+// Shown once on every page that describes the service. Keep it true and plain.
 export const STATUS_NOTICE =
-  "Status: HealthDrive is pre-revenue. The USSD service is in sandbox testing and is not yet open to the public. No mobile clinic or Health Hub is operating yet. Items marked Planned are not available.";
-
-export const SANDBOX_NOTICE = "A sandbox test build is running for development only.";
+  "Where we are today: our pilot is complete, a working test build is running, and we are preparing our first live service on a mobile network for 2027. The service is not open to the public yet.";

@@ -10,6 +10,9 @@ import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import Services from "./pages/Services";
 import Team from "./pages/Team";
+import Results from "./pages/Results";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
 import Chat from "./pages/Chat";
 import BookConsultation from "./pages/BookConsultation";
 import NotFound from "./pages/NotFound";
@@ -18,9 +21,7 @@ import OnboardingWelcome from "./pages/OnboardingWelcome";
 import OnboardingComplete from "./pages/OnboardingComplete";
 import Profile from "./pages/Profile";
 import USSD from "./pages/USSD";
-import Map from "./pages/Map";
 import HealthHubs from "./pages/HealthHubs";
-import HubDetail from "./pages/HubDetail";
 import Schedule from "./pages/Schedule";
 import ReferralStatus from "./pages/ReferralStatus";
 import Admin from "./pages/Admin";
@@ -43,7 +44,9 @@ const App = () => (
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/services" element={<Services />} />
           <Route path="/team" element={<Team />} />
-          <Route path="/contact" element={<Team />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/results" element={<Results />} />
+          <Route path="/about" element={<About />} />
           <Route path="/chat" element={<Chat />} />
           <Route path="/book-consultation" element={<BookConsultation />} />
           <Route path="/onboarding" element={<Onboarding />} />
@@ -51,9 +54,9 @@ const App = () => (
           <Route path="/onboarding/complete" element={<OnboardingComplete />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/ussd" element={<USSD />} />
-          <Route path="/map" element={<Map />} />
+          <Route path="/map" element={<HealthHubs />} />
           <Route path="/health-hubs" element={<HealthHubs />} />
-          <Route path="/health-hubs/:slug" element={<HubDetail />} />
+          <Route path="/health-hubs/:slug" element={<HealthHubs />} />
           <Route path="/schedule" element={<Schedule />} />
           <Route path="/referrals" element={<ReferralStatus />} />
           <Route path="/referrals/:code" element={<ReferralStatus />} />

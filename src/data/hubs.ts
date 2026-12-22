@@ -2,7 +2,7 @@
 // IMPORTANT: none of these hubs is operating. They are planned locations only.
 // Do not add community health volunteer names or phone numbers here.
 
-export const HUB_STATUS_LABEL = "Planned, not operating";
+export const HUBS_NOTICE = "No Health Hub is open yet. These are the locations in our plan, starting in Rwanda.";
 
 export interface Hub {
   slug: string;
@@ -10,7 +10,7 @@ export interface Hub {
   country: "Rwanda" | "Nigeria";
   district: string;
   type: "Refugee settlement" | "Rural community";
-  /** Planned services — not currently available. */
+  /** Planned services, not currently available. */
   services: string[];
   /** Approximate map coordinates [lat, lng] */
   coords: [number, number];
@@ -24,10 +24,10 @@ export const hubs: Hub[] = [
     country: "Rwanda",
     district: "Kirehe District",
     type: "Refugee settlement",
-    services: ["NCD follow-up", "Maternal health", "USSD triage support"],
+    services: ["Long-term condition follow-up", "Maternal health", "Phone triage support"],
     coords: [-2.2167, 30.7833],
     description:
-      "Planned Health Hub for Mahama Refugee Camp, Kirehe District, Rwanda. This is the planned first deployment site. It is not operating: no date is set and no vehicle is in service.",
+      "A planned Health Hub for Mahama Refugee Camp in Kirehe District, Rwanda. This is the first location in our plan. It is not open yet.",
   },
   {
     slug: "ado-ekiti",
@@ -38,7 +38,7 @@ export const hubs: Hub[] = [
     services: ["Cardiovascular screening", "Health education", "Emergency referral"],
     coords: [7.6, 5.2],
     description:
-      "Planned Health Hub for rural communities around Ado-Ekiti, Ekiti State, Nigeria. Nigeria is a later expansion market. This hub is not operating.",
+      "A planned Health Hub for rural communities around Ado-Ekiti in Ekiti State, Nigeria. It is not open yet.",
   },
   {
     slug: "ogoja",
@@ -49,7 +49,7 @@ export const hubs: Hub[] = [
     services: ["Primary care", "Supply chain coordination", "Community health worker visits"],
     coords: [6.6553, 8.7969],
     description:
-      "Planned Health Hub for the Ogoja settlement, Cross River, Nigeria. Nigeria is a later expansion market. This hub is not operating.",
+      "A planned Health Hub for the Ogoja settlement in Cross River State, Nigeria. It is not open yet.",
   },
 ];
 

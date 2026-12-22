@@ -4,7 +4,7 @@ Primary healthcare for rural and refugee communities in Africa, reached from any
 
 HealthDrive Technologies LTD is registered with the Rwanda Development Board in Kigali. A patient dials a short code over Unstructured Supplementary Service Data (USSD), with no internet or app, to check symptoms, reach emergency triage and book a visit. Community health workers then follow up at home from a shared dashboard. Patients pay nothing, because clinics, aid organisations and insurers pay for the service.
 
-This repository holds the HealthDrive web platform: the public site, patient onboarding and consultation booking, the community health hub directory and map, referral tracking, the health worker dashboard and schedule, and the USSD menu demo.
+This repository holds the HealthDrive web platform: the public company site, with the service design, pilot results, company record, team and contact pages.
 
 ## Evidence
 
